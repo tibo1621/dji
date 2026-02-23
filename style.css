@@ -1,0 +1,102 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #474747;          /* gris foncé global */
+    color: #eee;                  /* texte clair sur fond gris */
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.5;
+}
+
+header {
+    text-align: center;
+    margin: 2rem 0;
+    color: white;
+}
+
+h3 {
+    color: #fff;
+    margin: 3rem 1rem 1.5rem;
+    text-align: center;
+    font-size: 2rem;
+    border-bottom: 2px solid #666;
+    padding-bottom: 0.5rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.drone {
+    background: white;
+    color: #474747;               /* texte gris foncé sur blanc */
+    border-radius: 1.5rem;
+    padding: 1.8rem;
+    margin: 2rem auto;
+    max-width: 1100px;            /* assez large pour 2 colonnes */
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3); /* ombre légère */
+    
+    /* Flexbox pour placer photo + infos côte à côte */
+    display: flex;
+    gap: 2rem;                    /* espace entre photo et texte */
+    align-items: center;          /* centre verticalement si hauteurs différentes */
+    flex-wrap: wrap;              /* sur mobile → l'un sous l'autre */
+}
+
+.drone .photo {
+    flex: 1 1 40%;                /* ≈40% pour la photo */
+    min-width: 280px;
+    text-align: center;
+}
+
+.drone .photo img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.drone .caracteristiques {
+    flex: 1 1 55%;                /* ≈55% pour les specs */
+    min-width: 320px;
+}
+
+.drone h2 {
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.drone ul {
+    list-style: none;
+}
+
+.drone li {
+    margin: 0.6rem 0;
+    padding-left: 1.4rem;
+    position: relative;
+}
+
+.drone li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: #0066cc;
+}
+
+/* Mobile : empile les deux div */
+@media (max-width: 768px) {
+    .drone {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+    
+    .drone .photo,
+    .drone .caracteristiques {
+        flex: 1 1 100%;
+    }
+}
